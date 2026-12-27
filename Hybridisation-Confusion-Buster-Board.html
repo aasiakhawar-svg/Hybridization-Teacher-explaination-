@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="author" content="Aasia Khawar"><meta name="copyright" content="© 2026 Aasia Khawar. All rights reserved."><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybridisation – Confusion Buster Board</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.55}
+header{background:linear-gradient(130deg,#be123c,#7c3aed,#2563eb);color:#fff;text-align:center;padding:28px 14px}header h1{margin:4px 0;font-size:2em}
+nav{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 2px 8px #0003;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+nav a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:18px;font-size:.84em;font-weight:600}
+main{max-width:1000px;margin:auto;padding:14px}section{background:#fff;border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 4px 14px #0001;border-top:6px solid #7c3aed}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0}.def{background:#eff6ff;border-left:6px solid #2563eb}.ok{background:#dcfce7;border-left:6px solid #16a34a}.key{background:#fef3c7;border-left:6px solid #f59e0b}.warn{background:#fee2e2;border-left:6px solid #dc2626}
+canvas{background:#0f172a;border-radius:12px;max-width:100%}
+button{background:#7c3aed;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:600;cursor:pointer;margin:3px}button:hover{filter:brightness(1.15)}
+button.alt{background:#fff;color:#1e293b;border:2px solid #c4b5fd}button.alt.on{background:#7c3aed;color:#fff}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.ctrl label{font-weight:600;font-size:.9em}
+select,input[type=number]{padding:5px 8px;border-radius:8px;border:1px solid #94a3b8}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:7px;text-align:left}th{background:#ede9fe}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.flip{perspective:900px;height:210px;cursor:pointer}.fi{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip.f .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:14px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;font-size:.95em}
+.fa{background:#fee2e2;border:3px solid #dc2626}.fb{background:#dcfce7;border:3px solid #16a34a;transform:rotateY(180deg)}
+.fa b.t{color:#dc2626}.fb b.t{color:#15803d}.hint{font-size:.8em;opacity:.7;margin-top:6px}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;color:#fff;font-weight:700;font-size:.85em;margin:2px}
+.res{padding:10px 14px;border-radius:12px;margin-top:8px;animation:pop .5s}@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.fade{opacity:0;transform:translateY(18px);transition:all .8s}.fade.in{opacity:1;transform:none}
+@media print{nav,button{display:none}}
+
+.poemb{background:linear-gradient(130deg,#312e81,#7c3aed 55%,#db2777);color:#fff;text-align:center;padding:10px 14px 28px}
+.poem{max-width:640px;margin:0 auto;background:#0000002e;border:2px solid #fff6;border-radius:16px;padding:14px 22px;font-family:Georgia,serif;font-style:italic;line-height:1.7}
+.poem h2{margin:0 0 8px;font-style:normal;letter-spacing:3px}.poem span{display:block;opacity:0;animation:ln .9s forwards}@keyframes ln{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.poem .by{margin-top:8px;font-style:normal;font-size:.9em}
+.hw{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.hw .st{flex:1 1 220px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 3px 10px #0002;border-top:6px solid #7c3aed;opacity:0;transform:translateY(18px);animation:hwin .7s forwards}
+.hw .st:nth-child(2){animation-delay:.2s;border-color:#2563eb}.hw .st:nth-child(3){animation-delay:.4s;border-color:#16a34a}.hw .st:nth-child(4){animation-delay:.6s;border-color:#f97316}
+@keyframes hwin{to{opacity:1;transform:none}}.hw .n{display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#7c3aed;color:#fff;font-weight:700;margin-right:6px}
+.pq{border:2px solid #ddd6fe;border-radius:12px;padding:12px 16px;margin:14px 0;background:#faf8ff}.pq .tag{display:inline-block;background:#475569;color:#fff;border-radius:10px;padding:1px 10px;font-size:.8em;margin-right:6px}.pq .m{float:right;background:#facc15;border-radius:10px;padding:0 10px;font-weight:700}
+.pq textarea{width:100%;font:15px Segoe UI,Arial;border:1px solid #fcd34d;border-radius:8px;padding:6px;background:repeating-linear-gradient(#fff,#fff 27px,#bfdbfe 28px);line-height:28px;margin-top:6px}
+.pq .sol{display:none;margin-top:8px;background:#ecfdf5;border-left:6px solid #16a34a;border-radius:8px;padding:8px 12px}.pq.show .sol{display:block;animation:pop .5s}
+
+.drop{border:3px dashed #a78bfa;border-radius:12px;padding:10px;text-align:center;background:#faf5ff;color:#6d28d9;cursor:pointer;margin:8px 0;outline:none}.drop:focus,.drop.over{background:#ede9fe;border-color:#7c3aed}.drop img{max-width:100%;display:block;margin:6px auto;border:1px solid #cbd5e1;background:#fff}
+.opts button{background:#fff;color:#1e293b;border:2px solid #c4b5fd;min-width:48px}.opts button.sel{background:#7c3aed;color:#fff}.opts button.good{background:#16a34a;color:#fff;border-color:#16a34a}.opts button.bad{background:#dc2626;color:#fff}
+.mk{list-style:none;padding:0}.mk li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;margin:5px 0;border-radius:10px;background:#fff;border:2px solid #e2e8f0;transition:all .4s}
+.mk li input{margin-top:5px}.mk li .ic{width:26px;text-align:center;font-weight:900}.mk li.hit{background:#dcfce7;border-color:#16a34a;animation:pop .5s}.mk li.miss{background:#fee2e2;border-color:#dc2626;animation:pop .5s}
+.mk li.pend{opacity:.35}.mk li .ex{display:none;font-size:.9em;color:#475569}.mk li.hit .ex,.mk li.miss .ex{display:block}
+.score{font-size:1.4em;font-weight:800;margin:6px 0}.pbar{height:16px;border-radius:9px;background:#e2e8f0;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f97316,#22c55e);transition:width .5s}
+.pen{display:inline-block;animation:pen .6s infinite alternate}@keyframes pen{to{transform:rotate(-20deg) translateX(6px)}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+.flip{animation:cin .6s both}@keyframes cin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.flip:hover .fi{box-shadow:0 8px 20px #0003;border-radius:14px}.fi{transition:transform .8s cubic-bezier(.4,.2,.2,1.2),box-shadow .3s}
+.res{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.mk li.hit .ic,.mk li.miss .ic{animation:bounce .6s}@keyframes bounce{0%{transform:scale(.2)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.mk li.hit{animation:slide .5s}@keyframes slide{from{transform:translateX(-14px);opacity:.3}to{transform:none;opacity:1}}
+.pbar i{background:linear-gradient(90deg,#f97316,#22c55e,#f97316);background-size:200% 100%;animation:shine 2s linear infinite}@keyframes shine{to{background-position:-200% 0}}
+.opts button.good{animation:bounce .6s}.opts button.bad{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.pq .drop img{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+.work{border:3px dashed #f59e0b;border-radius:12px;padding:10px;text-align:center;background:#fffbeb;color:#92400e;cursor:pointer;margin:8px 0;outline:none}.work:focus,.work.over{background:#fef3c7;border-color:#d97706}.work img{max-width:100%;display:block;margin:6px auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;animation:pop .5s}.work button{background:#dc2626;padding:4px 12px;font-size:.85em}
+.mk li.pend.shown{opacity:1;animation:slide .5s}.mk li.pend.shown .ex{display:block}
+#qbuilder textarea,#qbuilder input[type=text]{width:100%;font:15px Segoe UI,Arial;border:1px solid #a78bfa;border-radius:8px;padding:6px;margin:4px 0}
+#qbuilder label{font-weight:600;font-size:.9em}.qerr{color:#b91c1c;font-weight:600;margin-top:6px}
+</style></head><body>
+<header><div style="opacity:.9">DESIGNED BY Aasia Khawar · dedicated to curious minds</div><h1>🧠 Hybridisation: the Confusion-Buster Board</h1><div>Every trap students fall into – turned into something you can see and play with</div></header><div class="poemb"><div class="poem"><h2>SUCCESS</h2><p>
+<span style="animation-delay:.3s">To laugh often and much;</span>
+<span style="animation-delay:1.1s">to win the respect of intelligent people and the affection of children;</span>
+<span style="animation-delay:1.9s">to earn the appreciation of honest critics and endure the betrayal of false friends;</span>
+<span style="animation-delay:2.7s">to appreciate beauty;</span>
+<span style="animation-delay:3.3s">to find the best in others;</span>
+<span style="animation-delay:4s">to leave the world a bit better, whether by a healthy child, a garden patch or a redeemed social condition;</span>
+<span style="animation-delay:5s">to know even one life has breathed easier because you have lived.</span>
+<span style="animation-delay:6s"><b>This is to have succeeded.</b></span></p>
+<div class="by">— attributed to Ralph Waldo Emerson<br><small>(research traces the wording to Bessie Anderson Stanley, 1904)</small></div></div></div>
+
+<nav><a href="#how" style="background:#0f766e">📖 How to use</a><a href="#a" style="background:#be123c">1 Myth cards</a><a href="#b" style="background:#2563eb">2 Orbital bookkeeping</a><a href="#c" style="background:#16a34a">3 Domain counter</a><a href="#d" style="background:#f97316">4 Lone pairs</a><a href="#e" style="background:#0891b2">5 Bond length</a><a href="#f" style="background:#7c3aed">6 True / False</a><a href="#p" style="background:#be123c">7 My questions</a><a href="#g" style="background:#475569">8 Cheat sheet</a></nav>
+<main><section id="how" class="fade in" style="border-color:#0f766e"><h2 style="color:#0f766e">📖 How to use this playbook</h2>
+<div class="hw">
+<div class="st"><span class="n">1</span><b>Bust the myths</b><br>Flip each card in section 1 and say out loud whether you believed the myth.</div>
+<div class="st"><span class="n">2</span><b>Watch and play</b><br>Use the blender, domain counter, lone-pair and bond-length animations. Change one thing at a time.</div>
+<div class="st"><span class="n">3</span><b>Check yourself</b><br>Answer the True/False statements, then use the cheat sheet.</div>
+<div class="st"><span class="n">4</span><b>Practise</b><br>Add your own questions in section 7, write or upload your answer, then press <b>Check my answer</b> to see the marking.</div></div>
+<table><tbody><tr><th>Look for</th><th>It means</th></tr><tr><td>🔴 red / ❌</td><td>Myth or common mistake</td></tr><tr><td>🟢 green / ✅</td><td>Fact or correct working</td></tr><tr><td>🟡 yellow box</td><td>Key rule or tip</td></tr><tr><td>purple / orange / grey in animations</td><td>σ bonds and hybrids / lone pairs / π bonds (not counted as domains)</td></tr></tbody></table>
+<div class="box key"><b>Teacher tip:</b> project a board, ask students to predict before pressing Check or Replay. Use <b>Ctrl+P</b> to print or save as PDF (solutions print too).</div></section>
+
+<section id="a" class="fade in" style="border-color:#be123c"><h2 style="color:#be123c">1 · Myth or fact? Click a card to flip it</h2>
+<div class="cards" id="cards"></div></section>
+
+<section id="b" class="fade in" style="border-color:#2563eb"><h2 style="color:#2563eb">2 · Orbital bookkeeping: what goes in must come out</h2>
+<div class="box def">Confusion: "sp³ means 3 p electrons" or "mixing makes fewer orbitals". Watch the blender: the <b>number of orbitals never changes</b>; the superscript is the number of <b>p orbitals</b> used.</div>
+<div class="ctrl"><button class="alt on" id="bk0" onclick="bk(0)">sp³</button><button class="alt" id="bk1" onclick="bk(1)">sp²</button><button class="alt" id="bk2" onclick="bk(2)">sp</button><button onclick="bkT=0;arT=0;exT=0">▶ Replay</button></div>
+<canvas id="bkc" width="900" height="270" style="width:100%"></canvas><div id="bkt" class="box key"><b>sp³:</b> mix 1 s + 3 p → <b>4 hybrid orbitals</b>. The 0 p orbitals left out stay unhybridised and make π bonds.<br><b>Count check:</b> orbitals in = 4 (s + 3p) · orbitals out = 4 hybrids + 0 p = <b>4 ✔</b></div><h3 style="margin-top:18px">After mixing: how the hybrids arrange in space</h3>
+<canvas id="arc" width="900" height="340" style="width:100%;background:#0f172a;border-radius:12px"></canvas><div id="art" class="box ok"></div>
+<h3 style="margin-top:18px">Real examples: ethane, ethene and ethyne</h3>
+<canvas id="exc" width="900" height="360" style="width:100%;background:#0f172a;border-radius:12px"></canvas><div id="ext" class="box ok"></div>
+
+</section>
+
+<section id="c" class="fade in" style="border-color:#16a34a"><h2 style="color:#16a34a">3 · Domain counter: you try</h2>
+<div class="box key"><b>Rule:</b> domains = σ bonds + lone pairs on THAT atom. Double bond = 1 σ + 1 π and the π does not count. 4 → sp³ · 3 → sp² · 2 → sp.</div>
+<div class="ctrl"><label>Choose an atom: <select id="at" onchange="atSel()"></select></label></div>
+<div id="atDesc" class="box def"><b>C in CH₄</b><br>Bonded to 4 H (all single). No lone pair.</div>
+<div class="ctrl"><label>σ bonds: <input type="number" id="ns" min="0" max="6" value="0" style="width:70px"></label><label>lone pairs: <input type="number" id="nl" min="0" max="4" value="0" style="width:70px"></label>
+<button onclick="atCheck()">✔ Check</button><label><input type="checkbox" id="wrongPi" onchange="atCheck(true)"> Show what happens if you wrongly count π bonds</label></div>
+<div class="row"><canvas id="atc" width="420" height="260" style="width:100%;max-width:420px"></canvas><div id="atRes" style="flex:1 1 280px"></div></div></section>
+
+<section id="d" class="fade in" style="border-color:#f97316"><h2 style="color:#f97316">4 · Lone pairs: same hybridisation, squeezed angle</h2>
+<div class="box def">Confusion: "NH₃ and H₂O aren't sp³ because they don't have four atoms". Lone pairs sit in hybrid orbitals too. <b>Hybridisation counts domains; the shape names only the atoms.</b></div>
+<div class="ctrl"><button class="alt on" id="lp0" onclick="lp(0)">CH₄ (0 lone pairs)</button><button class="alt" id="lp1" onclick="lp(1)">NH₃ (1)</button><button class="alt" id="lp2" onclick="lp(2)">H₂O (2)</button></div>
+<div class="row"><canvas id="lpc" width="420" height="300" style="width:100%;max-width:420px"></canvas><div id="lpt" style="flex:1 1 280px"><div class="box ok"><b>CH₄</b>: 4 bonds + 0 lone pair(s) = <b>4 domains → sp³</b><br>Shape: <b>tetrahedral</b><br>H–X–H angle ≈ <b>109.5°</b></div><div class="box key">Lone pairs are held closer to the nucleus and spread out more, so they repel more strongly than bonding pairs: lone pair–lone pair &gt; lone pair–bond pair &gt; bond pair–bond pair. This squeezes the bond angle.</div></div></div></section>
+
+<section id="e" class="fade in" style="border-color:#0891b2"><h2 style="color:#0891b2">5 · More s-character, shorter bond (extension)</h2>
+<div class="row"><canvas id="blc" width="560" height="260" style="width:100%;max-width:560px"></canvas>
+<div style="flex:1 1 260px"><table><tbody><tr><th>Hybrid</th><th>s-character</th><th>Carbons joined by</th><th>Length</th></tr><tr><td>sp³</td><td>25%</td><td>C–C</td><td>154 pm</td></tr><tr><td>sp²</td><td>33%</td><td>C=C</td><td>134 pm</td></tr><tr><td>sp</td><td>50%</td><td>C≡C</td><td>120 pm</td></tr></tbody></table>
+<p>Bond length depends mainly on bond order (more shared pairs pull the nuclei closer). Hybrid orbitals with more s-character are also held closer to the nucleus.</p></div></div></section>
+
+<section id="f" class="fade in" style="border-color:#7c3aed"><h2 style="color:#7c3aed">6 · True or False? (instant feedback)</h2><div id="tf"></div></section>
+
+<section id="p" class="fade in" style="border-color:#be123c"><h2 style="color:#be123c">7 · My own practice questions</h2>
+<div class="box key">Add a question below, answer it by typing or uploading a photo of your work, tick the marking points you earned, then press <b>Check my answer</b>.</div><div id="pqtotal" class="box key" style="display:none"></div><div id="pqcustom"></div></section><section id="g" class="fade in" style="border-color:#475569"><h2 style="color:#475569">8 · One-page cheat sheet</h2>
+<table><tbody><tr><th>σ + lone pairs</th><th>Hybridisation</th><th>Orbitals mixed</th><th>Left-over p</th><th>Arrangement / angle</th><th>Example atoms</th></tr>
+<tr><td>4</td><td><span class="chip" style="background:#7c3aed">sp³</span></td><td>s + 3p</td><td>0</td><td>tetrahedral 109.5° (107° NH₃, 104.5° H₂O)</td><td>C in CH₄; N in NH₃; O in H₂O, O–H</td></tr>
+<tr><td>3</td><td><span class="chip" style="background:#f97316">sp²</span></td><td>s + 2p</td><td>1 (π)</td><td>trigonal planar 120°</td><td>C in C=C, C=O; B in BF₃; O in C=O</td></tr>
+<tr><td>2</td><td><span class="chip" style="background:#0891b2">sp</span></td><td>s + p</td><td>2 (π,π)</td><td>linear 180°</td><td>C in C≡C, CO₂, HCN; N in HCN</td></tr></tbody></table>
+<div class="box warn"><b>Shortcut trap:</b> "0 π = sp³, 1 π = sp², 2 π = sp" works for most carbon atoms in organic molecules, but fails when there are no π bonds and the atom is not saturated carbon (e.g. B in BF₃ is sp² with 0 π). When in doubt, count σ + lone pairs.</div>
+<div class="box key"><b>Never forget:</b> hybridisation is a <b>model</b> that explains bond angles and identical bonds; hydrogen is never hybridised; always state it <b>per atom</b>.</div></section>
+</main>
+<footer style="max-width:1000px;margin:20px auto;padding:14px 18px;text-align:center;font-size:.85em;color:#475569;border-top:2px solid #cbd5e1">© 2026 Aasia Khawar. All rights reserved. Original explanations, animations, layout and design are the author’s work. No part may be copied, redistributed, sold or republished without written permission.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.05});document.querySelectorAll('.fade').forEach(s=>io.observe(s));
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.70158+1;return 1+c*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+const ANIMS=[];
+function reg(id,draw){const c=$(id);if(!c)return;const w=c.width,h=c.height;c.width=w*DPR;c.height=h*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const a={c,g,w,h,draw,vis:true,t:0};new IntersectionObserver(e=>{a.vis=e[0].isIntersecting}).observe(c);ANIMS.push(a)}
+(function frame(){ANIMS.forEach(a=>{if(!a.vis)return;a.t+=RM?.2:1;a.g.clearRect(0,0,a.w,a.h);a.draw(a.g,a.t,a.w,a.h)});requestAnimationFrame(frame)})();
+function bg(g,w,h){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0f172a');gr.addColorStop(1,'#1e1b4b');g.fillStyle=gr;g.fillRect(0,0,w,h)}
+function glow(g,x,y,r,col,al){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'#0000');g.globalAlpha=al;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function lobe(g,x,y,rx,ry,rot,col,al){g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=al;const gr=g.createRadialGradient(0,0,0,0,0,Math.max(rx,ry));gr.addColorStop(0,col);gr.addColorStop(1,col+'66');g.fillStyle=gr;g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,rx,ry,0,0,7);g.fill();g.stroke();g.restore();g.globalAlpha=1}
+function orb(g,type,x,y,col,al,sc,rot){sc=sc||1;rot=rot||0;
+ if(type=='s')lobe(g,x,y,18*sc,18*sc,0,col,al);
+ else if(type=='p'){lobe(g,x-Math.cos(rot)*17*sc,y-Math.sin(rot)*17*sc,18*sc,9*sc,rot,col,al);lobe(g,x+Math.cos(rot)*17*sc,y+Math.sin(rot)*17*sc,18*sc,9*sc,rot,col,al)}
+ else{lobe(g,x+Math.cos(rot)*14*sc,y+Math.sin(rot)*14*sc,22*sc,11*sc,rot,col,al);lobe(g,x-Math.cos(rot)*8*sc,y-Math.sin(rot)*8*sc,9*sc,5*sc,rot,col,al)}}
+function lab(g,txt,x,y,col,sz,al){g.globalAlpha=al==null?1:al;g.fillStyle=col||'#e2e8f0';g.font='bold '+(sz||13)+'px Segoe UI,Arial';g.textAlign='center';g.fillText(txt,x,y);g.textAlign='left';g.globalAlpha=1}
+
+/* 1 myth cards */
+const MY=[
+['"sp³ means 3 p electrons mixed with 1 s electron."','It is <b>orbitals</b> that mix, not electrons. sp³ = <b>one s orbital + three p orbitals</b> → four hybrid orbitals. The superscript counts p orbitals.'],
+['"A double bond counts as two domains."','A double bond = <b>1 σ + 1 π</b>. Only the σ bond (and lone pairs) is a domain. C=C carbons have 3 domains → sp².'],
+['"Lone pairs don\'t matter for hybridisation."','They <b>do</b>. Each lone pair occupies a hybrid orbital. NH₃ (3σ + 1 lp) and H₂O (2σ + 2 lp) are both sp³.'],
+['"A molecule has one hybridisation."','It is assigned <b>atom by atom</b>. In CH₃CH=CH₂ the carbons are sp³, sp², sp². In CH₃COOH the CH₃ carbon is sp³, the C=O carbon sp², O–H oxygen sp³.'],
+['"Atoms really promote, then hybridise, then bond – in that order."','It is a <b>model</b> (bookkeeping) that explains observed shapes: four identical bonds, 109.5°. The steps do not happen one after another in time.'],
+['"π bonds are made from hybrid orbitals."','π bonds come from <b>unhybridised p orbitals</b> overlapping side-on. Hybrid orbitals make σ bonds (and hold lone pairs).'],
+['"sp³ shape = tetrahedral, always."','Hybridisation tells you the number of <b>domains</b> (4). The <b>shape</b> names only the atoms: CH₄ tetrahedral, NH₃ pyramidal, H₂O bent – all sp³.'],
+['"Hydrogen is hybridised too."','Hydrogen has only a <b>1s</b> orbital, so it cannot hybridise. It simply overlaps its 1s with a hybrid of the other atom.'],
+['"Promotion costs energy, so it should not happen."','The energy to promote an electron (2s → 2p) is <b>more than repaid</b> by forming two extra bonds. Four bonds release more energy than two.']];
+MY.forEach((m,i)=>{const d=document.createElement('div');d.className='flip';d.style.animationDelay=(i*.07)+'s';d.innerHTML=`<div class="fi"><div class="fa"><b class="t">❌ MYTH ${i+1}</b>${m[0]}<div class="hint">tap to reveal the fact</div></div><div class="fb"><b class="t">✅ FACT</b>${m[1]}</div></div>`;d.onclick=()=>d.classList.toggle('f');$('cards').appendChild(d)});
+
+/* 2 bookkeeping */
+let bkm=0,bkT=0,arT=0;
+const BK=[{n:'sp³',inn:[['s','#38bdf8','s'],['pₓ','#ef4444','p'],['p_y','#ef4444','p'],['p_z','#ef4444','p']],h:4,l:0},
+{n:'sp²',inn:[['s','#38bdf8','s'],['pₓ','#ef4444','p'],['p_y','#ef4444','p'],['p_z (kept)','#94a3b8','p']],h:3,l:1},
+{n:'sp',inn:[['s','#38bdf8','s'],['pₓ','#ef4444','p'],['p_y (kept)','#94a3b8','p'],['p_z (kept)','#94a3b8','p']],h:2,l:2}];
+function bk(i){bkm=i;bkT=0;arT=0;[0,1,2].forEach(k=>$('bk'+k).classList.toggle('on',k==i));const d=BK[i];
+ $('bkt').innerHTML=`<b>${d.n}:</b> mix 1 s + ${i==0?3:i==1?2:1} p → <b>${d.h} hybrid orbitals</b>. The ${d.l} p orbital${d.l==1?'':'s'} left out stay${d.l==1?'s':''} unhybridised and make π bonds.<br><b>Count check:</b> orbitals in = 4 (s + 3p) · orbitals out = ${d.h} hybrids + ${d.l} p = <b>4 ✔</b>`}
+bk(0);
+reg('bkc',(g,t,W,H)=>{bg(g,W,H);bkT++;if(bkT>480)bkT=0;const T=bkT,d=BK[bkm],bx=450,by=135;
+ const mixing=ease((T-40)/70),spin=T>110&&T<190,emerge=ease((T-190)/80),hold=T>280;
+ const stage=T<40?'Start: 4 atomic orbitals':T<110?'Step 1: the orbitals to be mixed move together':T<190?'Step 2: they blend into one set':T<280?'Step 3: the same number of orbitals comes out':'Count check: orbitals in = orbitals out ✔';
+ lab(g,stage,W/2,24,'#fde047',15);lab(g,'IN: 4 orbitals',80,50,'#94a3b8',12);lab(g,'OUT: '+d.h+' hybrids + '+d.l+' p',790,50,'#94a3b8',12);
+ const R=60+(spin?6*Math.sin(T/4):0);glow(g,bx,by,100,'#a855f7',.25+.2*Math.sin(T/15));
+ g.strokeStyle='#a855f7';g.lineWidth=4;g.setLineDash([10,8]);g.lineDashOffset=-T*(spin?3:.6);g.beginPath();g.arc(bx,by,R,0,7);g.stroke();g.setLineDash([]);lab(g,'MIX',bx,by+5,'#e2e8f0',14);
+ if(spin)for(let k=0;k<10;k++){const a=T/6+k*.63,r=R*.7;glow(g,bx+Math.cos(a)*r,by+Math.sin(a)*r,10,k%2?'#ef4444':'#38bdf8',.9)}
+ let ko=0;
+ d.inn.forEach((o,i)=>{const kept=o[0].includes('kept');const sy=75+i*55,sx=70,oy=75+(d.h+ko)*55;if(kept)ko++;
+  const enter=back((T-i*6)/30);let x=sx,y=sy,al=Math.min(1,enter),sc=Math.max(.01,enter);
+  if(!kept){x=lerp(sx,bx-40,mixing);y=lerp(sy,by,mixing);al*=1-ease((T-120)/50);sc*=1-.4*mixing}
+  else{y=sy+3*Math.sin(T/12+i);const m=ease((T-210)/70);x=lerp(sx,790,m);y=lerp(y,oy,m)}
+  orb(g,o[2],x,y,o[1],al*.9,sc,[0,0,Math.PI/2,-0.6][i]);lab(g,o[0]+(i==1?' (x axis)':i==2?' (y axis)':i==3?' (z axis)':''),x,y+30*Math.max(.5,sc),'#e2e8f0',11,al)});
+ for(let i=0;i<d.h;i++){const ty=75+i*55,p=ease((T-190-i*10)/60);if(p<=0)continue;const x=lerp(bx,790,p),y=lerp(by,ty,p);
+  orb(g,'h',x,y,'#a855f7',p,.9+(hold?.06*Math.sin(T/8+i):0),lerp(-.8+i*.5,0,p));lab(g,d.n,x,y+30,'#e9d5ff',11,p)}
+ const cw=ease((T-290)/30);if(cw>0){g.globalAlpha=cw;g.fillStyle='#16a34a';g.beginPath();g.roundRect?g.roundRect(W/2-160,H-44,320,30,15):g.rect(W/2-160,H-44,320,30);g.fill();g.globalAlpha=1;lab(g,'4 in  =  '+d.h+' hybrids + '+d.l+' p  ✔',W/2,H-24,'#fff',14,cw)}
+});
+
+
+const ARR=[{n:'sp³',a:109.5,shape:'tetrahedral',mix:[1,1,1,1],v:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],keep:[]},
+{n:'sp²',a:120,shape:'trigonal planar',mix:[1,1,1,0],v:[[0,1,0],[-.866,-.5,0],[.866,-.5,0]],keep:[[0,0,1,'p_z']]},
+{n:'sp',a:180,shape:'linear',mix:[1,1,0,0],v:[[1,0,0],[-1,0,0]],keep:[[0,1,0,'p_y'],[0,0,1,'p_z']]}];
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+function artxt(){const d=ARR[bkm];$('art').innerHTML=`<b>${d.n}</b>: ${d.v.length} hybrid orbitals repel and spread as far apart as possible → <b>${d.shape}</b>, angle <b>${d.a}°</b>.`+(d.keep.length?` The ${d.keep.length} unhybridised p orbital${d.keep.length>1?'s':''} (grey) stay on their own axes${bkm==1?', perpendicular to the plane of the hybrids':' at 90° to the line of hybrids'}.`:' All four orbitals are used, so no p orbital is left over.')}
+const _bk=bk;bk=function(i){_bk(i);artxt()};artxt();
+reg('arc',(g,t,W,H)=>{bg(g,W,H);arT++;if(arT>640)arT=0;const T=arT,d=ARR[bkm],cx=450,cy=175,S=120;
+ const rot=.55+.25*Math.sin(T/110),tilt=.32;
+ const pr=v=>{const x=v[0]*Math.cos(rot)+v[2]*Math.sin(rot),z=-v[0]*Math.sin(rot)+v[2]*Math.cos(rot),y=v[1]*Math.cos(tilt)-z*Math.sin(tilt);return[cx+x*S,cy-y*S,z]};
+ const stage=T<80?'Before mixing: s + three p orbitals, each p on its own axis (x, y, z)':T<160?'Mixing: the s and chosen p orbitals blend':T<250?'Hybrids start together at the nucleus':T<400?'Electron-pair repulsion pushes them apart':'Final arrangement: '+d.shape+', '+d.a+'°';
+ lab(g,stage,W/2,26,'#fde047',15);
+ const axes=[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']];
+ const axA=T<250?1:Math.max(.25,1-(T-250)/100);
+ axes.forEach(a=>{const e=pr(a.slice(0,3).map(x=>x*1.55)),o0=pr([0,0,0]);g.globalAlpha=.45*axA;g.strokeStyle='#94a3b8';g.lineWidth=1.5;g.beginPath();g.moveTo(o0[0],o0[1]);g.lineTo(e[0],e[1]);g.stroke();g.globalAlpha=1;lab(g,a[3],e[0]+8,e[1]+4,'#94a3b8',13,axA)});
+ const items=[];
+ const pcol=['#ef4444','#ef4444','#ef4444'];
+ const unmix=ease(1-(T-90)/60);
+ [[1,0,0,'pₓ'],[0,1,0,'p_y'],[0,0,1,'p_z']].forEach((v,k)=>{const mixed=d.mix[k+1]==1;
+  const a=ease(T/50)*(mixed?Math.max(0,Math.min(1,1-(T-90)/60)):1);if(a<=.01)return;items.push({v:v.slice(0,3),neg:true,col:mixed?'#ef4444':'#94a3b8',a:a*(mixed?.9:.9),lab:v[3],len:1,p:true})});
+ const sA=Math.max(0,Math.min(1,1-(T-90)/60))*ease(T/40);
+ const ph=ease((T-250)/150),em=ease((T-150)/60);
+ const c0=nrm([1,.35,.25]);
+ d.v.forEach((tv,k)=>{if(em<=0)return;const tn=nrm(tv),sv=nrm(tn.map((x,m)=>c0[m]+.12*x)),cur=nrm(sv.map((x,m)=>lerp(x,tn[m],ph)));items.push({v:cur,col:'#a855f7',a:em,lab:d.n,len:1,h:true})});
+ const O=pr([0,0,0]);
+ const order=items.map(it=>({it,z:pr(it.v)[2]})).sort((x,y)=>x.z-y.z);
+ const mixP=ease((T-90)/40)*(1-ease((T-150)/40));
+ if(mixP>0){glow(g,O[0],O[1],70,'#a855f7',.6*mixP);g.strokeStyle='#a855f7';g.lineWidth=3;g.setLineDash([8,6]);g.lineDashOffset=-T*3;g.beginPath();g.arc(O[0],O[1],40+4*Math.sin(T/4),0,7);g.stroke();g.setLineDash([])}
+ if(sA>.01){g.globalAlpha=sA;lobe(g,O[0],O[1],22,22,0,'#38bdf8',.75*sA);lab(g,'s',O[0],O[1]+4,'#0f172a',13,sA)}
+ order.forEach(({it})=>{const e=pr(it.v),dx=e[0]-O[0],dy=e[1]-O[1],L=Math.hypot(dx,dy),an=Math.atan2(dy,dx),depth=.8+.2*(e[2]+1)/2;
+  if(it.p){const f=e,b=pr(it.v.map(x=>-x));[f,b].forEach((q,qi)=>{const ddx=q[0]-O[0],ddy=q[1]-O[1],l=Math.hypot(ddx,ddy);lobe(g,O[0]+ddx*.5,O[1]+ddy*.5,Math.max(10,l*.5),11*depth,Math.atan2(ddy,ddx),it.col,it.a*.85)});lab(g,it.lab,f[0]+(f[0]>O[0]?10:-10),f[1]-10,it.col=='#94a3b8'?'#cbd5e1':'#fca5a5',12,it.a)}
+  else{lobe(g,O[0]+dx*.5,O[1]+dy*.5,Math.max(12,L*.55),14*depth,an,'#a855f7',it.a*.85);const bk2=pr(it.v.map(x=>-x*.28));lobe(g,O[0]+(bk2[0]-O[0])*.5,O[1]+(bk2[1]-O[1])*.5,Math.max(5,Math.hypot(bk2[0]-O[0],bk2[1]-O[1])*.5),6,an,'#a855f7',it.a*.6);
+   if(ph>.8)lab(g,it.lab,O[0]+dx*1.12,O[1]+dy*1.12,'#e9d5ff',12,it.a)}});
+ g.fillStyle='#fff';g.beginPath();g.arc(O[0],O[1],6,0,7);g.fill();
+ if(em>0&&d.v.length>1){const a0=nrm(d.v[0]),a1=nrm(d.v[1]);const c0n=nrm(a0.map((x,m)=>c0[m]+.12*x)),c1n=nrm(a1.map((x,m)=>c0[m]+.12*x));
+  const h0=nrm(c0n.map((x,m)=>lerp(x,a0[m],ph))),h1=nrm(c1n.map((x,m)=>lerp(x,a1[m],ph)));
+  const ang=Math.acos(Math.max(-1,Math.min(1,h0[0]*h1[0]+h0[1]*h1[1]+h0[2]*h1[2])))*180/Math.PI;
+  const s0=pr(h0),s1=pr(h1),A0=Math.atan2(s0[1]-O[1],s0[0]-O[0]),A1=Math.atan2(s1[1]-O[1],s1[0]-O[0]);
+  let dA=A1-A0;while(dA>Math.PI)dA-=2*Math.PI;while(dA<-Math.PI)dA+=2*Math.PI;
+  g.strokeStyle='#fde047';g.lineWidth=2.5;g.beginPath();g.arc(O[0],O[1],46,A0,A0+dA,dA<0);g.stroke();
+  const bx=W-130,by=H-60;g.fillStyle='#00000066';g.beginPath();g.roundRect?g.roundRect(bx-90,by-38,200,70,14):g.rect(bx-90,by-38,200,70);g.fill();
+  lab(g,'angle between two hybrids',bx+10,by-16,'#cbd5e1',11);lab(g,ang.toFixed(1)+'°',bx+10,by+18,ph>.98?'#4ade80':'#fde047',28)}
+ });
+
+
+let exT=0;
+const EX=[{name:'Ethane',f:'C₂H₆',n:'sp³',col:'#a855f7',d:170,len:154,L:[-110,110,180],R:[-70,70,0],ang:109.5,pi:0,sig:7,
+ txt:'Each carbon has 4 σ bonds (3 C–H + 1 C–C), 0 lone pairs = 4 domains → <b>sp³</b>. All bonds are single (σ), angle ≈ <b>109.5°</b>, C–C = <b>154 pm</b>. Total: <b>7 σ, 0 π</b>.'},
+{name:'Ethene',f:'C₂H₄',n:'sp²',col:'#f97316',d:147,len:134,L:[-120,120],R:[-60,60],ang:120,pi:1,sig:5,
+ txt:'Each carbon has 3 σ bonds (2 C–H + 1 C–C) = 3 domains → <b>sp²</b>. The leftover p orbitals overlap side-on to give <b>one π bond</b> above and below the plane. Angle <b>120°</b>, C=C = <b>134 pm</b>. Total: <b>5 σ, 1 π</b>.'},
+{name:'Ethyne',f:'C₂H₂',n:'sp',col:'#06b6d4',d:132,len:120,L:[180],R:[0],ang:180,pi:2,sig:3,
+ txt:'Each carbon has 2 σ bonds (1 C–H + 1 C–C) = 2 domains → <b>sp</b>. Two leftover p orbitals on each carbon make <b>two π bonds</b> at right angles. Linear, <b>180°</b>, C≡C = <b>120 pm</b>. Total: <b>3 σ, 2 π</b>.'}];
+function extxt(){const e=EX[bkm];$('ext').innerHTML=`<b>${e.name} (${e.f}):</b> ${e.txt}`}
+const _bk2=bk;bk=function(i){_bk2(i);exT=0;extxt()};extxt();
+const rad=d=>d*Math.PI/180;
+reg('exc',(g,t,W,H)=>{bg(g,W,H);exT++;if(exT>760)exT=0;const T=exT,e=EX[bkm],cy=165,cxL=450-e.d/2,cxR=450+e.d/2,HL=88;
+ const stage=T<70?'Step 1: each carbon has its '+e.n+' hybrid orbitals':T<190?'Step 2: hydrogen 1s orbitals overlap head-on → C–H σ bonds':T<290?'Step 3: the hybrids overlap head-on → C–C σ bond':T<430?(e.pi?'Step 4: leftover p orbitals overlap side-on → π bond'+(e.pi>1?'s':''):'Step 4: no p orbitals left → no π bond'):'Final shape: every angle is '+e.ang+'°';
+ lab(g,stage,W/2,26,'#fde047',15);lab(g,e.name+'  '+e.f+'  –  both carbons '+e.n,W/2,52,'#e2e8f0',17);
+ const sets=[{cx:cxL,hs:e.L,base:0},{cx:cxR,hs:e.R,base:180}];
+ const a1=ease(T/50),hp=ease((T-70)/90),cc=ease((T-190)/60),ccGlow=T>190&&T<300;
+ g.strokeStyle='#ffffff';
+ // C-C sigma bond
+ if(cc>0){g.strokeStyle=e.col;g.lineWidth=7;g.globalAlpha=cc;g.beginPath();g.moveTo(cxL,cy);g.lineTo(cxR,cy);g.stroke();g.globalAlpha=1;if(ccGlow)glow(g,450,cy,70,e.col,.5+.3*Math.sin(T/5))}
+ // C-C hybrid lobes before bond
+ sets.forEach(s=>{const dirs=[...s.hs.map(h=>[h,0]),[s.base,1]];dirs.forEach(([a,isCC])=>{const wedge=!isCC&&(e.n=='sp³'&&Math.abs(a-s.base)<1&&false);
+   const short=(e.n=='sp³'&&((s.base==0&&a==180)||(s.base==180&&a==0)))?.55:1;
+   const ad=rad(a),lx=s.cx+Math.cos(ad)*34*short*a1,ly=cy+Math.sin(ad)*34*short*a1;
+   lobe(g,lx,ly,Math.max(8,28*short*a1),12*a1*short,ad,e.col,(isCC?(1-cc*.6):(1-hp*.5))*.75*a1)})});
+ // H atoms and C-H bonds
+ sets.forEach(s=>s.hs.forEach(a=>{const ad=rad(a),short=(e.n=='sp³'&&((s.base==0&&a==180)||(s.base==180&&a==0)))?.62:1;
+   const dist=lerp(HL*1.9,HL*short,hp);const x=s.cx+Math.cos(ad)*dist,y=cy+Math.sin(ad)*dist;if(hp<=0&&T<70)return;
+   const al=Math.max(0,Math.min(1,(T-60)/25));g.globalAlpha=al;
+   g.strokeStyle='#cbd5e1';g.lineWidth=4;g.beginPath();g.moveTo(s.cx,cy);g.lineTo(x,y);g.stroke();
+   glow(g,x,y,24,'#38bdf8',.55);g.fillStyle='#38bdf8';g.beginPath();g.arc(x,y,11*(short<1?.85:1),0,7);g.fill();lab(g,'H',x,y+4,'#0f172a',11);g.globalAlpha=1}));
+ // pi bonds
+ const pp=ease((T-290)/60),merge=ease((T-340)/70);
+ if(e.pi>=1&&pp>0){[-1,1].forEach(sg=>{
+   [cxL,cxR].forEach(c=>lobe(g,c,cy+sg*34*pp,Math.max(8,24*pp),11*pp,Math.PI/2,'#94a3b8',.8*(1-merge)));
+   if(merge>0)lobe(g,450,cy+sg*34,e.d/2+16,16,0,'#94a3b8',.8*merge)});
+   if(merge>.5)lab(g,e.pi>1?'π bond 1':'π bond',450,cy-62,'#e2e8f0',12,merge)}
+ if(e.pi>=2&&pp>0){const m2=merge;g.save();g.globalAlpha=.85*m2;g.strokeStyle='#facc15';g.lineWidth=2.5;g.setLineDash([6,5]);g.beginPath();g.ellipse(450,cy,e.d/2+18,12+2*Math.sin(T/10),0,0,7);g.stroke();g.setLineDash([]);g.restore();
+   [cxL,cxR].forEach(c=>{g.globalAlpha=.8*(1-m2);lobe(g,c-8,cy+8,Math.max(8,22*pp),9*pp,2.2,'#facc15',.7*(1-m2))});g.globalAlpha=1;if(m2>.5)lab(g,'π bond 2 (in/out of page)',450,cy+54,'#fde68a',12,m2)}
+ // carbons
+ sets.forEach(s=>{g.fillStyle='#fff';g.beginPath();g.arc(s.cx,cy,15*a1,0,7);g.fill();lab(g,'C',s.cx,cy+5,'#0f172a',13,a1)});
+ // angles
+ const an=ease((T-430)/50);
+ if(an>0){sets.forEach(s=>{const a=s.hs[0],base=s.base;let df=((a-base+540)%360)-180;g.strokeStyle='#fde047';g.lineWidth=2.5;g.globalAlpha=an;g.beginPath();g.arc(s.cx,cy,38,rad(base),rad(base)+rad(df),df<0);g.stroke();
+   const mid=rad(base+df/2);if(e.ang<180)lab(g,e.ang+'°',s.cx+Math.cos(mid)*62,s.cy==null?cy+Math.sin(mid)*62+4:cy+Math.sin(mid)*62+4,'#fde047',14,an)});g.globalAlpha=1;
+   if(e.ang==180){lab(g,'H–C≡C–H  all in a straight line: 180°',450,cy+86,'#fde047',15,an)}
+   const pw=ease((T-470)/40);const bx=W/2,by=H-34;const items=[['σ bonds: '+e.sig,'#a855f7'],['π bonds: '+e.pi,'#94a3b8'],['C–C: '+e.len+' pm','#4ade80']];
+   items.forEach((it,i)=>{const x=bx+(i-1)*190;g.globalAlpha=pw;g.fillStyle=it[1];g.beginPath();g.roundRect?g.roundRect(x-80,by-16,160,30,15):g.rect(x-80,by-16,160,30);g.fill();g.globalAlpha=1;lab(g,it[0],x,by+4,'#fff',14,pw)})}
+});
+
+/* 3 domain counter */
+const AT=[
+['C in CH₄','Bonded to 4 H (all single). No lone pair.',4,0,1,'sp³','4 σ domains.'],
+['N in NH₃','Bonded to 3 H, one lone pair on N.',3,1,0,'sp³','3 σ + 1 lone pair = 4 domains (lone pair counts!).'],
+['O in H₂O','Bonded to 2 H, two lone pairs.',2,2,0,'sp³','2 σ + 2 lp = 4 domains. Not sp² or sp!'],
+['C in H₂C=CH₂ (ethene)','Bonded to 2 H and the other C by a double bond (1σ + 1π).',3,0,1,'sp²','3 σ domains. The π is not counted.'],
+['C in HC≡CH (ethyne)','Bonded to 1 H and to the other C by a triple bond (1σ + 2π).',2,0,2,'sp','2 σ domains.'],
+['C in O=C=O (CO₂)','Two C=O double bonds (2σ + 2π).',2,0,2,'sp','2 σ domains → linear.'],
+['C of C=O in CH₃COOH','Bonded to CH₃ (σ), OH (σ), and =O (σ + π).',3,0,1,'sp²','3 σ domains.'],
+['O of C=O in CH₃COOH','Double bonded to C (1σ + 1π) and two lone pairs.',1,2,1,'sp²','1 σ + 2 lp = 3 domains.'],
+['O of O–H in CH₃COOH','Bonded to C and H (2σ), two lone pairs.',2,2,0,'sp³','2 σ + 2 lp = 4 domains.'],
+['N in HC≡N','Triple bond to C (1σ + 2π) and one lone pair.',1,1,2,'sp','1 σ + 1 lp = 2 domains.'],
+['B in BF₃','Bonded to 3 F, no lone pair (only 6 electrons).',3,0,0,'sp²','3 σ domains – 0 π but still sp²!'],
+['H in H₂','Only a 1s orbital – hydrogen is not hybridised.',1,0,0,'none','H has no p orbitals to mix.']];
+AT.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a[0];$('at').appendChild(o)});
+let atCur=AT[0],atT0=0,atDone=false,atClock=0;
+function atSel(){const a=AT[+$('at').value];$('atDesc').innerHTML='<b>'+a[0]+'</b><br>'+a[1];$('ns').value=0;$('nl').value=0;$('atRes').innerHTML='';atCur=a;atT0=atClock;atDone=false}
+function hy(d){return d==4?'sp³':d==3?'sp²':d==2?'sp':'—'}
+function atCheck(){const a=AT[+$('at').value],s=+$('ns').value,l=+$('nl').value,wp=$('wrongPi').checked;atCur=a;atDone=true;atT0=atClock;
+ const dom=s+l,ok=s==a[2]&&l==a[3];let h=`<div class="res" style="background:${ok?'#dcfce7':'#fee2e2'}">${ok?'✅ Correct counts!':'❌ Not quite.'} You entered ${s} σ + ${l} lone pair(s) = <b>${dom} domains</b> → <b>${hy(dom)}</b>.</div>`;
+ h+=`<div class="res" style="background:#eff6ff"><b>Answer:</b> ${a[2]} σ + ${a[3]} lp → <span class="chip" style="background:#7c3aed">${a[5]}</span><br>${a[6]}</div>`;
+ if(wp){const w=a[2]+a[3]+a[4];h+=`<div class="res" style="background:#fef3c7">⚠ <b>If you wrongly add the ${a[4]} π bond(s):</b> ${a[2]}+${a[3]}+${a[4]} = ${w} → "${hy(w)}" ${w!=a[2]+a[3]?'<b>(wrong!)</b>':'(coincidentally right here, but the method is wrong)'}</div>`}
+ $('atRes').innerHTML=h}
+atSel();
+reg('atc',(g,t,W,H)=>{atClock=t;bg(g,W,H);const a=atCur,cx=210,cy=125,el=t-atT0;
+ lab(g,a[0],W/2,22,'#e2e8f0',14);
+ const items=[];for(let i=0;i<a[2];i++)items.push(['σ','#a855f7']);for(let i=0;i<a[3];i++)items.push(['lp','#f59e0b']);
+ glow(g,cx,cy,90,'#7c3aed',.25+.1*Math.sin(t/20));
+ g.strokeStyle='#ffffff18';g.lineWidth=1;g.beginPath();g.arc(cx,cy,85,0,7);g.stroke();
+ items.forEach((it,i)=>{const p=back((el-i*8)/35),r=85*Math.max(0,p),ang=i/items.length*6.283+t*.008-1.57;
+  const x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;if(p<=0)return;g.strokeStyle=it[1];g.lineWidth=it[0]=='lp'?2:4;if(it[0]=='lp')g.setLineDash([5,4]);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();g.setLineDash([]);
+  glow(g,x,y,26,it[1],.6);if(it[0]=='lp'){lobe(g,x,y,18,12,ang,it[1],.9)}else{g.fillStyle=it[1];g.beginPath();g.arc(x,y,13,0,7);g.fill()}
+  lab(g,it[0],x,y+4,'#fff',11)});
+ for(let i=0;i<a[4];i++){const sgn=i?1:-1,p=ease((el-30-i*10)/40),yy=cy+sgn*(46*p);g.strokeStyle='#94a3b8';g.lineWidth=2;g.setLineDash([4,4]);g.globalAlpha=p;g.beginPath();g.ellipse(cx,yy,34,14+2*Math.sin(t/12),0,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,15,0,7);g.fill();lab(g,a[0].split(' ')[0],cx,cy+4,'#0f172a',12);
+ const nd=a[2]+a[3];const bp=atDone?back((el-10)/30):0;
+ if(bp>0){g.save();g.translate(cx,H-52);g.scale(bp,bp);g.fillStyle='#7c3aed';g.beginPath();g.roundRect?g.roundRect(-110,-16,220,32,16):g.rect(-110,-16,220,32);g.fill();lab(g,nd+' domains → '+a[5],0,5,'#fff',14);g.restore()}
+ lab(g,'purple = σ bond   orange = lone pair   grey dashed = π (not a domain)',cx,H-12,'#94a3b8',11)});
+
+/* 4 lone pairs */
+let lpm=0,ang=109.5;const LA=[109.5,107,104.5],LN=['CH₄','NH₃','H₂O'];
+function lp(i){lpm=i;[0,1,2].forEach(k=>$('lp'+k).classList.toggle('on',k==i));
+ $('lpt').innerHTML=`<div class="box ok"><b>${LN[i]}</b>: ${4-i} bonds + ${i} lone pair(s) = <b>4 domains → sp³</b><br>Shape: <b>${['tetrahedral','pyramidal','bent (V-shaped)'][i]}</b><br>H–X–H angle ≈ <b>${LA[i]}°</b></div><div class="box key">Lone pairs are held closer to the nucleus and spread out more, so they repel more strongly than bonding pairs: lone pair–lone pair &gt; lone pair–bond pair &gt; bond pair–bond pair. This squeezes the bond angle.</div>`}
+lp(0);
+reg('lpc',(g,t,W,H)=>{bg(g,W,H);ang+=(LA[lpm]-ang)*.07;const cx=210,cy=105,r=110,a=ang*Math.PI/180/2;
+ glow(g,cx,cy,120,'#7c3aed',.2);
+ for(let i=0;i<2-0;i++){}
+ const ghosts=4-lpm-2;for(let i=0;i<ghosts;i++){const gx=cx+(i?-1:1)*30,gy=cy-50;g.strokeStyle='#a855f755';g.lineWidth=4;g.setLineDash([4,5]);g.beginPath();g.moveTo(cx,cy);g.lineTo(gx+(i?-30:30),gy-30);g.stroke();g.setLineDash([])}
+ [-1,1].forEach(s=>{const x=cx+Math.sin(a)*r*s,y=cy+Math.cos(a)*r;g.strokeStyle='#a855f7';g.lineWidth=6;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();glow(g,x,y,30,'#38bdf8',.5);g.fillStyle='#38bdf8';g.beginPath();g.arc(x,y,16,0,7);g.fill();lab(g,'H',x,y+5,'#0f172a',13)});
+ for(let i=0;i<lpm;i++){const aa=-1.57+(i-(lpm-1)/2)*(lpm==2?1.0:0.8),x=cx+Math.cos(aa)*58,y=cy+Math.sin(aa)*58;glow(g,x,y,40,'#f59e0b',.4+.2*Math.sin(t/14+i));lobe(g,x,y,30+3*Math.sin(t/12+i),19+2*Math.cos(t/12+i),aa,'#f59e0b',.85);lab(g,'lp',x,y+4,'#0f172a',11)}
+ g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,15,0,7);g.fill();lab(g,['C','N','O'][lpm],cx,cy+4,'#0f172a',12);
+ g.strokeStyle='#fde047';g.lineWidth=3;g.beginPath();g.arc(cx,cy,50,Math.PI/2-a,Math.PI/2+a);g.stroke();
+ lab(g,ang.toFixed(1)+'°',cx,cy+95,'#fde047',22);
+ lab(g,LN[lpm]+' – two of the bonds shown (others hidden/faded)',cx,H-12,'#94a3b8',12)});
+
+/* 5 bond length */
+const BL=[['C–C (sp³)',154,'#a855f7'],['C=C (sp²)',134,'#f97316'],['C≡C (sp)',120,'#06b6d4']];
+reg('blc',(g,t,W,H)=>{bg(g,W,H);const sc=2.2,mid=250;
+ g.strokeStyle='#ffffff22';g.setLineDash([3,5]);g.beginPath();g.moveTo(mid-BL[0][1]*sc/2,35);g.lineTo(mid-BL[0][1]*sc/2,H-15);g.moveTo(mid+BL[0][1]*sc/2,35);g.lineTo(mid+BL[0][1]*sc/2,H-15);g.stroke();g.setLineDash([]);
+ BL.forEach((b,i)=>{const y=70+i*70,grow=ease((t-i*15)/40),len=b[1]*sc*grow*(1+0.035*Math.sin(t/7+i*2)),x0=mid-len/2,x1=mid+len/2;
+  lab(g,b[0]+'   '+b[1]+' pm',mid,y-34,'#e2e8f0',13);
+  g.strokeStyle=b[2];g.lineWidth=3;const n=i+1;for(let k=0;k<n;k++){const o=(k-(n-1)/2)*9;g.beginPath();g.moveTo(x0,y+o);g.lineTo(x1,y+o);g.stroke()}
+  [x0,x1].forEach(x=>{glow(g,x,y,28,b[2],.5);g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();lab(g,'C',x,y+4,'#0f172a',12)});
+  const sh=BL[0][1]-b[1];if(sh>0){lab(g,'−'+sh+' pm',mid+BL[0][1]*sc/2+50,y+4,'#4ade80',12,grow)}});
+ lab(g,'dashed lines = length of a C–C single bond',mid,H-4,'#94a3b8',11)});
+
+/* 6 true false */
+const TF=[['Hybridisation is assigned to each atom separately.',true,'Yes – e.g. in CH₃CH=CH₂ the three carbons differ.'],
+['In ethene, each carbon has two σ and two π bonds.',false,'Each C has 3 σ bonds (2 C–H, 1 C–C) and 1 π bond.'],
+['The oxygen in water is sp³.',true,'2 σ + 2 lone pairs = 4 domains.'],
+['sp hybrid orbitals are made from one s and two p orbitals.',false,'sp = one s + ONE p. (s + 2p is sp².)'],
+['π bonds are formed from unhybridised p orbitals.',true,'Side-on overlap of leftover p orbitals.'],
+['The number of hybrid orbitals formed can be different from the number of orbitals mixed.',false,'They are always equal.'],
+['NH₃ has bond angles of 109.5° because N is sp³.',false,'N is sp³ but the lone pair squeezes the angle to about 107°.'],
+['Hydrogen can undergo sp³ hybridisation in CH₄.',false,'Hydrogen only has a 1s orbital; the hybrids are on carbon.'],
+['A carbon with one C=C and two other single bonds is sp².',true,'3 σ domains.'],
+['The carbon in CO₂ is sp hybridised.',true,'2 σ + 0 lp = 2 domains, linear.']];
+TF.forEach((q,i)=>{const d=document.createElement('div');d.className='box def';d.innerHTML=`<b>${i+1}.</b> ${q[0]}<br><button class="alt" data-v="1">True</button><button class="alt" data-v="0">False</button><span class="r"></span>`;
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=='1')==q[1];d.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');d.querySelector('.r').innerHTML=`<div class="res" style="background:${ok?'#dcfce7':'#fee2e2'}">${ok?'✅ Correct.':'❌ Not quite.'} ${q[2]}</div>`});$('tf').appendChild(d)});
+
+/* 7 my own questions */
+const PQ=[];
+const picked={},timers={};
+const KEY_BASE='pqimg_v3_',OFFSET=5;
+function saveImg(i,url){try{localStorage.setItem(KEY_BASE+(i+OFFSET),url)}catch(e){}}
+function setImg(i,url){const z=$('dz'+i);z.innerHTML='<img src="'+url+'" alt="question image"><small>Click to replace · image stays on this device</small>'}
+function loadFile(i,f){if(!f||!f.type.startsWith('image'))return;const r=new FileReader();r.onload=()=>{setImg(i,r.result);saveImg(i,r.result)};r.readAsDataURL(f)}
+function pick(i,o,btn){picked[i]=o;btn.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x==btn))}
+function confetti(){if(RM)return;for(let k=0;k<26;k++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','⭐','✨','🎊'][k%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}}
+function play(i){const q=PQ[i],box=$('mk'+i),lis=[...box.querySelectorAll('li')];(timers[i]||[]).forEach(clearTimeout);timers[i]=[];
+ $('sc'+i).innerHTML='<span class="pen">🖊️</span> marking…';$('pb'+i).style.width='0';
+ box.parentElement.querySelectorAll('.opts button').forEach(b=>b.classList.remove('good','bad'));
+ if(!q.mcq){const ta=box.parentElement.querySelector('textarea');if(!(ta&&ta.value.trim())&&!$('wk'+i).querySelector('img')){$('sc'+i).innerHTML='✍ Have a go first – write or upload your answer, then press Check!';return}}
+ lis.forEach(l=>{l.classList.remove('hit','miss','shown');l.classList.add('pend');l.querySelector('.ic').textContent=lis.indexOf(l)+1});let got=0;
+ if(q.mcq){if(!picked[i]){$('sc'+i).innerHTML='👆 Pick an option (A–D) first, then press play.';return}
+  box.parentElement.querySelectorAll('.opts button').forEach(b=>{if(b.textContent==q.mcq.a)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
+ lis.forEach((l,k)=>timers[i].push(setTimeout(()=>{l.classList.remove('pend');const chk=q.mcq?(picked[i]==q.mcq.a):l.querySelector('input').checked;l.classList.add(chk?'hit':'miss');l.querySelector('.ic').textContent=chk?'✓':'✗';if(chk)got++;
+  $('pb'+i).style.width=(100*got/q.m)+'%';
+  if(k==lis.length-1)timers[i].push(setTimeout(()=>{$('sc'+i).innerHTML='Score: <b>'+got+' / '+q.m+'</b> '+(got==q.m?'🎉 Full marks!':got==0?'— read the model answers above and try again':'— nearly there');if(got==q.m)confetti();RES[i]=got;updTotal()},500))},700*(k+1))))}
+function buildQ(q,i){const d=document.createElement('div');d.className='pq';
+ d.innerHTML=`<span class="tag">${q.tag}</span><span class="m">${q.m} mark${q.m>1?'s':''}</span>
+ ${q.p=='custom'?'<button class="alt" onclick="delQ('+i+')" style="float:right">🗑 Remove question</button>':''}${q.qtext?'<div class="box key" style="clear:both">'+esc(q.qtext)+'</div>':''}<div class="drop" id="dz${i}" tabindex="0"></div><input type="file" accept="image/*" id="fi${i}" style="display:none">
+ ${q.mcq?'<div class="opts"><b>Your answer:</b> '+q.mcq.o.map(o=>'<button onclick="pick('+i+',\''+o+'\',this)">'+o+'</button>').join('')+'</div>':'<b>✍ Your answer</b> <small>– type it below <u>or</u> upload / paste a photo of your handwritten work</small><textarea rows="'+(q.m*2+3)+'" placeholder="Write your solution here…"></textarea><div class="work" id="wk'+i+'" tabindex="0"><span>📤 <b>Student work:</b> click to upload a photo, drag a file here, or paste (Ctrl+V)</span></div><input type="file" accept="image/*" id="wf'+i+'" style="display:none">'}
+ <h4 style="margin:10px 0 4px">📝 Marking scheme ${q.mcq?'':'– tick the points you think you earned, then press play'}</h4>
+ <ul class="mk" id="mk${i}">${q.mk.map((p,k)=>'<li class="pend">'+(q.mcq?'':'<input type="checkbox">')+'<span class="ic">'+(k+1)+'</span><div><b>'+p[0]+'</b><div class="ex">'+p[1]+'</div></div></li>').join('')}</ul>
+ <button onclick="play(${i})">✔ Check my answer</button><button onclick="nextStep(${i})">Show next step</button><button class="alt" onclick="again(${i})">Try again</button><div class="score" id="sc${i}"></div><div class="pbar"><i id="pb${i}"></i></div>`;
+ $('pqcustom').appendChild(d);
+ let u;try{u=localStorage.getItem(KEY_BASE+(i+OFFSET))}catch(e){}if(u)setImg(i,u);else $('dz'+i).innerHTML='📷 <b>Question image:</b> click to upload, drag a file here, or paste (Ctrl+V)';
+ const z=$('dz'+i);z.onclick=()=>$('fi'+i).click();$('fi'+i).onchange=e=>loadFile(i,e.target.files[0]);
+ z.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image'));if(it){e.preventDefault();loadFile(i,it.getAsFile())}});
+ z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+ z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');loadFile(i,e.dataTransfer.files[0])});}
+
+const WK='work_v1_';
+function workSet(i,url,save){const z=$('wk'+i);z.innerHTML='<img src="'+url+'" alt="student work"><small>Student work added · stays on this device · click image to replace</small><br><button onclick="event.stopPropagation();workClear('+i+')">✖ Remove</button>';if(save){try{localStorage.setItem(WK+(i+OFFSET),url)}catch(e){}}}
+function workClear(i){try{localStorage.removeItem(WK+(i+OFFSET))}catch(e){}$('wk'+i).innerHTML='<span>📤 <b>Student work:</b> click to upload a photo, drag a file here, or paste (Ctrl+V)</span>'}
+function workLoad(i,f){if(!f||!f.type.startsWith('image'))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1200,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);workSet(i,c.toDataURL('image/jpeg',.8),true)};im.src=r.result};r.readAsDataURL(f)}
+function wireWork(q,i){if(q.mcq)return;const z=$('wk'+i);if(!z)return;z.onclick=e=>{if(e.target.tagName!='BUTTON')$('wf'+i).click()};$('wf'+i).onchange=e=>workLoad(i,e.target.files[0]);
+ z.addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image'));if(it){e.preventDefault();workLoad(i,it.getAsFile())}});
+ z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+ z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');workLoad(i,e.dataTransfer.files[0])});
+ try{const u=localStorage.getItem(WK+(i+OFFSET));if(u)workSet(i,u,false)}catch(e){}}
+
+const RES={};
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}
+function updTotal(){const ks=Object.keys(RES);const t=$('pqtotal');if(!ks.length){t.style.display='none';return}let g=0,m=0;ks.forEach(k=>{g+=RES[k];m+=PQ[k].m});t.style.display='block';t.innerHTML='🏆 <b>Score so far:</b> '+g+' / '+m+' marks ('+Math.round(100*g/m)+'%) from '+ks.length+' question'+(ks.length>1?'s':'')+' checked.'}
+function nextStep(i){const lis=[...$('mk'+i).querySelectorAll('li')];const l=lis.find(x=>!x.classList.contains('shown')&&!x.classList.contains('hit')&&!x.classList.contains('miss'));if(l){l.classList.add('shown')}}
+function again(i){const q=PQ[i],box=$('mk'+i),card=box.parentElement;(timers[i]||[]).forEach(clearTimeout);timers[i]=[];delete picked[i];delete RES[i];
+ [...box.querySelectorAll('li')].forEach((l,k)=>{l.classList.remove('hit','miss','shown');l.classList.add('pend');l.querySelector('.ic').textContent=k+1;const c=l.querySelector('input');if(c)c.checked=false});
+ card.querySelectorAll('.opts button').forEach(b=>b.classList.remove('sel','good','bad'));const ta=card.querySelector('textarea');if(ta)ta.value='';if(!q.mcq&&$('wk'+i))workClear(i);
+ $('sc'+i).innerHTML='';$('pb'+i).style.width='0';updTotal()}
+const CK='pqcustom_v1';
+function saveCustom(){try{localStorage.setItem(CK,JSON.stringify(PQ.map(q=>({p:q.p,tag:q.tag,m:q.m,mk:q.mk,mcq:q.mcq,qtext:q.qtext,del:q.del}))))}catch(e){}}
+function addCard(q){const i=PQ.push(q)-1;if(!q.del){buildQ(q,i);wireWork(q,i)}return i}
+function delQ(i){if(!confirm('Remove this question?'))return;PQ[i].del=true;const c=$('dz'+i).closest('.pq');c.remove();try{localStorage.removeItem(KEY_BASE+(i+OFFSET));localStorage.removeItem(WK+(i+OFFSET))}catch(e){}delete RES[i];updTotal();saveCustom()}
+function addQ(){const tag=$('qb_tag').value.trim()||'My question',type=$('qb_type').value,qt=$('qb_q').value.trim();
+ const lines=$('qb_mk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const k=x.indexOf('|');return k<0?[x,'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]});
+ const err=$('qb_err');if(!lines.length){err.textContent='Add at least one marking point (one per line).';return}err.textContent='';
+ let q;if(type=='m'){const a=$('qb_c').value;q={p:'custom',tag,m:1,mcq:{o:['A','B','C','D'],a},qtext:qt,mk:[[lines[0][0]||('Option '+a),lines[0][1]]]}}
+ else q={p:'custom',tag,m:lines.length,qtext:qt,mk:lines};
+ addCard(q);saveCustom();$('qb_tag').value=$('qb_q').value=$('qb_mk').value='';$('pqcustom').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
+$('pqcustom').insertAdjacentHTML('afterend',`<div class="box def" id="qbuilder"><b>Add a question</b> – then add its image, type or upload the answer, and check it with an animated marking scheme.
+<div class="ctrl"><label>Label <input type="text" id="qb_tag" placeholder="e.g. Topic test · Q1" style="width:280px"></label>
+<label>Type <select id="qb_type" onchange="$('qb_cl').style.display=this.value=='m'?'inline':'none'"><option value="w">Written / structured</option><option value="m">Multiple choice (A–D)</option></select></label>
+<label id="qb_cl" style="display:none">Correct option <select id="qb_c"><option>A</option><option>B</option><option>C</option><option>D</option></select></label></div>
+<label>Question text (optional – you can also add a picture of the question on the card)</label><textarea id="qb_q" rows="3" placeholder="Type or paste the question here"></textarea>
+<label>Marking scheme – one mark point per line; put an explanation after a | (for MCQ, the first line is used)</label><textarea id="qb_mk" rows="5" placeholder="sp³ | Four σ bonds around each carbon&#10;109.5° | Tetrahedral arrangement"></textarea>
+<button onclick="addQ()">➕ Add question card</button><div class="qerr" id="qb_err"></div></div>`);
+try{const sv=JSON.parse(localStorage.getItem(CK)||'[]');sv.forEach(q=>addCard(q))}catch(e){}
+</script></body></html>
